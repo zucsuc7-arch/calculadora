@@ -111,6 +111,13 @@ button:hover {
 <script>
 let origem = "C";
 
+// Limites mínimos (zero absoluto)
+const minimos = {
+  C: -273.15,
+  F: -459.67,
+  K: 0
+};
+
 function setOrigem(tipo) {
   origem = tipo;
   converter();
@@ -122,6 +129,13 @@ function converter() {
 
   if (isNaN(valor)) {
     res.innerHTML = "Digite um valor válido!";
+    return;
+  }
+
+  // Verificação do zero absoluto
+  if (valor < minimos[origem]) {
+    res.innerHTML = `⚠️ Valor abaixo do zero absoluto!<br>
+    Mínimo permitido: ${minimos[origem]}°${origem}`;
     return;
   }
 
