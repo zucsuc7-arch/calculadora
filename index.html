@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversor de Temperatura</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.c {
+  background: #ff6b6b;
+}
+
+.f {
+  background: #4ecdc4;
+}
+
+.k {
+  background: #ffa502;
+}
+
+.resultado {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Responsivo */
+@media (max-width: 400px) {
+  .container {
+    margin: 10px;
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🌡️ Conversor</h2>
+
+  <input type="number" id="valor" placeholder="Digite a temperatura" oninput="converter()">
+
+  <div class="botoes">
+    <button class="c" onclick="setOrigem('C')">Celsius</button>
+    <button class="f" onclick="setOrigem('F')">Fahrenheit</button>
+    <button class="k" onclick="setOrigem('K')">Kelvin</button>
+  </div>
+
+  <div class="resultado" id="resultado">Resultado aparecerá aqui</div>
+</div>
+
+<script>
+let origem = "C";
+
+function setOrigem(tipo) {
+  origem = tipo;
+  converter();
+}
+
+function converter() {
+  let valor = parseFloat(document.getElementById("valor").value);
+  let res = document.getElementById("resultado");
+
+  if (isNaN(valor)) {
+    res.innerHTML = "Digite um valor válido!";
+    return;
+  }
+
+  let resultado = "";
+
+  if (origem === "C") {
+    let f = (valor * 9/5) + 32;
+    let k = valor + 273.15;
+    resultado = `${valor}°C → ${f.toFixed(2)}°F | ${k.toFixed(2)}K`;
+  }
+
+  if (origem === "F") {
+    let c = (valor - 32) * 5/9;
+    let k = c + 273.15;
+    resultado = `${valor}°F → ${c.toFixed(2)}°C | ${k.toFixed(2)}K`;
+  }
+
+  if (origem === "K") {
+    let c = valor - 273.15;
+    let f = (c * 9/5) + 32;
+    resultado = `${valor}K → ${c.toFixed(2)}°C | ${f.toFixed(2)}°F`;
+  }
+
+  res.innerHTML = resultado;
+}
+</script>
+
+</body>
+</html>
